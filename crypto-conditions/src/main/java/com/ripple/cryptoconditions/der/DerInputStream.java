@@ -30,6 +30,12 @@ import java.util.concurrent.atomic.AtomicInteger;
  */
 public class DerInputStream extends FilterInputStream {
 
+  /**
+   * The maximum number of bytes that may be used to encode a length. This matches the limit that xrpld applies on
+   * 64-bit platforms.
+   */
+  private static final int MAX_LENGTH_OF_LENGTH = 8;
+
   public DerInputStream(InputStream in) {
     super(in);
   }
@@ -175,6 +181,10 @@ public class DerInputStream extends FilterInputStream {
   /**
    * Reads a length indicator from the DER encoded stream.
    *
+   * <p>DER requires a length to be encoded in as few bytes as possible, but this method also accepts lengths that are
+   * padded with leading zeros, up to a total of 8 bytes. The XRP Ledger accepts such encodings, so they can be present
+   * in validated transactions.</p>
+   *
    * @param bytesRead Will be updated with the number of bytes read.
    *
    * @return The value from the length indicator.
@@ -190,10 +200,11 @@ public class DerInputStream extends FilterInputStream {
 
     if (length > 127) {
       lengthOfLength = length & 0x7f;
-      if (lengthOfLength > 4) {
-        throw new DerEncodingException("DER length more than 4 bytes: " + lengthOfLength);
+      if (lengthOfLength > MAX_LENGTH_OF_LENGTH) {
+        throw new DerEncodingException(
+            "DER length more than " + MAX_LENGTH_OF_LENGTH + " bytes: " + lengthOfLength);
       }
-      length = 0;
+      long longLength = 0;
       for (int i = 0; i < lengthOfLength; i++) {
         int next = in.read();
         bytesRead.incrementAndGet();
@@ -201,11 +212,14 @@ public class DerInputStream extends FilterInputStream {
           throw new DerEncodingException("End of stream found reading length.");
         }
 
-        length = (length << 8) + next;
+        longLength = (longLength << 8) + next;
       }
-      if (length < 0) {
-        throw new DerEncodingException("Negative length found: " + length);
+      // An 8-byte length with its high bit set overflows to a negative number.
+      if (longLength < 0 || longLength > Integer.MAX_VALUE) {
+        throw new DerEncodingException(
+            "DER length too large: " + Long.toUnsignedString(longLength));
       }
+      length = (int) longLength;
     }
 
     return length;
