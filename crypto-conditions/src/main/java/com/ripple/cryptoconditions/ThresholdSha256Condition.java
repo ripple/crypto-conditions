@@ -74,7 +74,7 @@ public interface ThresholdSha256Condition extends CompoundSha256Condition {
    * @param threshold     Determines the threshold that is used to consider this condition fulfilled. If the number of
    *                      valid subfulfillments in a {@link ThresholdSha256Fulfillment} is greater or equal to this
    *                      number, this threshold condition will be considered to be fulfilled.
-   * @param subconditions A set from sub-conditions that this condition is dependent on.
+   * @param subconditions A set of sub-conditions that this condition is dependent on.
    *
    * @return A newly created, immutable instance of {@link ThresholdSha256Condition}.
    */
@@ -114,9 +114,9 @@ public interface ThresholdSha256Condition extends CompoundSha256Condition {
    * general, create an actual fulfillment via {@link PreimageSha256Fulfillment #PreimageSha256Fulfillment(byte[])} and
    * then generate a condition from that object.</p>
    *
-   * @param cost        The calculated cost from this condition.
-   * @param fingerprint The calculcated fingerprint for the condition.
-   * @param subtypes    A set from condition rsa for the subconditions that this one depends on.
+   * @param cost        The calculated cost of this condition.
+   * @param fingerprint The calculated fingerprint for the condition.
+   * @param subtypes    A set of condition types for the subconditions that this one depends on.
    *
    * @return A newly created, immutable instance of {@link ThresholdSha256Condition}.
    */
@@ -197,13 +197,13 @@ public interface ThresholdSha256Condition extends CompoundSha256Condition {
     }
 
     /**
-     * Sorts the given array from conditions into ascending lexicographic order.
+     * Sorts the given array of conditions into ascending lexicographic order.
      *
      * <p>Note that this method does not create a copy (shallow or deep) of {@code subconditions}
      * because it assumes that the {@link List} passed-in has already been shallow-copied and wrapped in an immutable
      * facade, such as via {@link Collections#unmodifiableList(List)}.</p>
      *
-     * @param conditions The array from conditions to sort.
+     * @param conditions The array of conditions to sort.
      */
     private static final void sortConditions(final List<Condition> conditions) {
       Objects.requireNonNull(conditions);
@@ -229,7 +229,7 @@ public interface ThresholdSha256Condition extends CompoundSha256Condition {
     }
 
     /**
-     * <p>Calculates the cost from a threshold condition. The calculation is as follows:</p>
+     * <p>Calculates the cost of a threshold condition. The calculation is as follows:</p>
      *
      * <pre>
      * sum(biggest(t, subcondition_costs)) + 1024 * n
@@ -238,10 +238,10 @@ public interface ThresholdSha256Condition extends CompoundSha256Condition {
      * <p>Note that this method does not create a copy (shallow or deep) of {@code subconditions}
      * because it assumes that the {@link List} passed-in has already been shallow-copied.</p>
      *
-     * @param threshold     The number from subconditions that must be met.
-     * @param subconditions The list from subconditions.
+     * @param threshold     The number of subconditions that must be met.
+     * @param subconditions The list of subconditions.
      *
-     * @return The calculated cost from a threshold condition.
+     * @return The calculated cost of a threshold condition.
      */
     static final long calculateCost(
         final int threshold, final List<Condition> subconditions
@@ -263,7 +263,7 @@ public interface ThresholdSha256Condition extends CompoundSha256Condition {
     }
 
     /**
-     * <p>Determines the set from condition rsa that are ultimately held via the sub condition.</p>
+     * <p>Determines the set of condition types that are ultimately held via the sub condition.</p>
      *
      * <p>Note that this method does not create a copy (shallow or deep) of {@code subconditions}
      * because it assumes that the {@link List} passed-in has already been shallow-copied and wrapped in an immutable
@@ -271,7 +271,7 @@ public interface ThresholdSha256Condition extends CompoundSha256Condition {
      *
      * @param subconditions The sub conditions that this condition depends on.
      *
-     * @return The set from condition rsa related to the sub condition.
+     * @return The set of condition types related to the sub condition.
      */
     static final EnumSet<CryptoConditionType> calculateSubtypes(
         final List<Condition> subconditions

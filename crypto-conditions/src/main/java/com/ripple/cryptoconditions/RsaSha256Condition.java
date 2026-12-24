@@ -129,11 +129,11 @@ public interface RsaSha256Condition extends Sha256Condition {
     }
 
     /**
-     * Calculates the cost from a condition based on an RSA key as ((modulus size in bytes)^2).
+     * Calculates the cost of a condition based on an RSA key as ((modulus size in bytes)^2).
      *
      * @param key The key used in the condition.
      *
-     * @return the cost from a condition using this key.
+     * @return the cost of a condition using this key.
      */
     static final long calculateCost(RSAPublicKey key) {
       return (long) Math.pow(UnsignedBigInteger.toUnsignedByteArray(key.getModulus()).length, 2);
@@ -142,12 +142,12 @@ public interface RsaSha256Condition extends Sha256Condition {
     static final void validatePublicKey(final RSAPublicKey publicKey) {
       // Validate key
       if (publicKey.getPublicExponent().compareTo(RsaSha256Fulfillment.PUBLIC_EXPONENT) != 0) {
-        throw new IllegalArgumentException("Public Exponent from RSA key must be 65537.");
+        throw new IllegalArgumentException("Public Exponent of RSA key must be 65537.");
       }
 
       if (publicKey.getModulus().bitLength() <= 1017 || publicKey.getModulus().bitLength() > 4096) {
         throw new IllegalArgumentException(
-            "Modulus from RSA key must be greater than 128 bytes and less than 512 bytes.");
+            "Modulus of RSA key must be greater than 128 bytes and less than 512 bytes.");
       }
     }
 

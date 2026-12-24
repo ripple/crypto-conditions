@@ -63,11 +63,11 @@ public interface PrefixSha256Fulfillment extends Fulfillment<PrefixSha256Conditi
   }
 
   /**
-   * Accessor for the prefix as an array from bytes.
+   * Accessor for the prefix as an array of bytes.
    *
    * @return A byte array containing the prefix for this fulfillment.
    *
-   * @deprecated Java 8 does not have the concept from an immutable byte array, so this method allows external callers
+   * @deprecated Java 8 does not have the concept of an immutable byte array, so this method allows external callers
    *     to accidentally or intentionally mutate the prefix. As such, this method may be removed in a future version.
    *     Prefer {@link #getPrefixBase64Url()} instead.
    */
@@ -111,7 +111,7 @@ public interface PrefixSha256Fulfillment extends Fulfillment<PrefixSha256Conditi
       if (message.length > getMaxMessageLength()) {
         throw new IllegalArgumentException(
             String
-                .format("Message length (%s) exceeds maximum message length from (%s).",
+                .format("Message length (%s) exceeds maximum message length of (%s).",
                     message.length,
                     getMaxMessageLength()));
       }

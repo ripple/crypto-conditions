@@ -182,7 +182,7 @@ public interface ThresholdSha256Fulfillment extends Fulfillment<ThresholdSha256C
     @Override
     public boolean verify(final Condition condition, final byte[] message) {
       Objects.requireNonNull(condition,
-          "Can't verify a ThresholdSha256Fulfillment against an null condition.");
+          "Can't verify a ThresholdSha256Fulfillment against a null condition.");
       Objects.requireNonNull(message, "Message must not be null!");
 
       if (!getDerivedCondition().equals(condition)) {

@@ -39,7 +39,7 @@ public class DerInputStream extends FilterInputStream {
    *
    * @param expectedTagNumber The tag number expected to be read.
    * @param limit             The maximum allowable object length.
-   * @param bytesRead         Will be updated with the number from bytes read from the stream.
+   * @param bytesRead         Will be updated with the number of bytes read from the stream.
    *
    * @return A DER object read from the stream.
    *
@@ -65,7 +65,7 @@ public class DerInputStream extends FilterInputStream {
    *
    * @param expectedTagNumber The tag number expected to be read.
    * @param limit             The maximum allowable object length.
-   * @param bytesRead         Will be updated with the number from bytes read from the stream.
+   * @param bytesRead         Will be updated with the number of bytes read from the stream.
    *
    * @return A DER object read from the stream.
    *
@@ -89,7 +89,7 @@ public class DerInputStream extends FilterInputStream {
    * Reads a DER object from the stream.
    *
    * @param limit     The maximum allowable object length.
-   * @param bytesRead Will be updated with the number from bytes read from the stream.
+   * @param bytesRead Will be updated with the number of bytes read from the stream.
    *
    * @return A DER object read from the stream.
    *
@@ -121,8 +121,8 @@ public class DerInputStream extends FilterInputStream {
    * Reads a DER tag from the stream.
    *
    * @param expectedTag The expected tag.
-   * @param bytesRead   Will be updated with the number from bytes read from the stream.
-   * @param flags       A set from expected DER tags.
+   * @param bytesRead   Will be updated with the number of bytes read from the stream.
+   * @param flags       A set of expected DER tags.
    *
    * @return The tag read from the stream.
    *
@@ -144,7 +144,7 @@ public class DerInputStream extends FilterInputStream {
    * Reads a DER tag from the stream.
    *
    * @param bytesRead     Will be updated with the number of bytes read from the stream.
-   * @param expectedFlags A set from DER tags that are expected.
+   * @param expectedFlags A set of DER tags that are expected.
    *
    * @return A DER tag read from the stream.
    *
@@ -177,7 +177,7 @@ public class DerInputStream extends FilterInputStream {
    *
    * @param bytesRead Will be updated with the number of bytes read.
    *
-   * @return The value from the length indicator.
+   * @return The value of the length indicator.
    *
    * @throws DerEncodingException if any of the DER-encoded bytes are incorrectly encoded.
    * @throws IOException          if any kind of problem occurs while reading bytes.
@@ -216,7 +216,7 @@ public class DerInputStream extends FilterInputStream {
    * Reads a raw value from the DER encoded stream.
    *
    * @param length    The number of bytes to read.
-   * @param bytesRead Will be updated with the number from bytes read.
+   * @param bytesRead Will be updated with the number of bytes read.
    *
    * @return The raw value read from the stream.
    *

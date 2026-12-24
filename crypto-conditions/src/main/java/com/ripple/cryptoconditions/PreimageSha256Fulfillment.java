@@ -88,11 +88,11 @@ public interface PreimageSha256Fulfillment extends Fulfillment<PreimageSha256Con
     }
 
     /**
-     * Calculates the cost from this condition, which is simply the length from the encodedPreimage.
+     * Calculates the cost of this condition, which is simply the length of the encodedPreimage.
      *
      * @param preimage The encodedPreimage associated with this condition.
      *
-     * @return The cost from a condition based on the encodedPreimage.
+     * @return The cost of a condition based on the encodedPreimage.
      */
     static long calculateCost(byte[] preimage) {
       return preimage.length;
@@ -101,7 +101,7 @@ public interface PreimageSha256Fulfillment extends Fulfillment<PreimageSha256Con
     @Override
     public final boolean verify(final Condition condition, final byte[] message) {
       Objects.requireNonNull(condition,
-          "Can't verify a PreimageSha256Fulfillment against an null condition.");
+          "Can't verify a PreimageSha256Fulfillment against a null condition.");
       Objects.requireNonNull(message, "Message must not be null!");
 
       return getDerivedCondition().equals(condition);

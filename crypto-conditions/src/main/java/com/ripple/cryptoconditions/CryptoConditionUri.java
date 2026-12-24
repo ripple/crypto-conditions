@@ -176,7 +176,7 @@ public class CryptoConditionUri {
    *
    * @param queryParams The url-encoded query parameters.
    *
-   * @return A map containing keyed on the query parameter names containing the associated values.
+   * @return A map keyed on the query parameter names containing the associated values.
    */
   private static Map<String, List<String>> splitQuery(String queryParams)
       throws UnsupportedEncodingException {
