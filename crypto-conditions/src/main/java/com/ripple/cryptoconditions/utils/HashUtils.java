@@ -30,10 +30,10 @@ import java.util.Objects;
 public interface HashUtils {
 
   /**
-   * Constructs the fingerprint from this condition by taking the SHA-256 digest from the contents
-   * from this condition, per the crypto-conditions RFC.
+   * Constructs the fingerprint of this condition by taking the SHA-256 digest of the contents
+   * of this condition, per the crypto-conditions RFC.
    *
-   * @param fingerprintContents A byte array containing the unhashed contents from this condition as
+   * @param fingerprintContents A byte array containing the unhashed contents of this condition as
    *                            assembled per the rules from the RFC.
    *
    * @return A byte array containing the hashed fingerprint.

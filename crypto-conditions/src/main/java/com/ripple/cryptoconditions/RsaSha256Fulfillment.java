@@ -76,12 +76,12 @@ public interface RsaSha256Fulfillment extends Fulfillment<RsaSha256Condition> {
   RSAPublicKey getPublicKey();
 
   /**
-   * Returns a copy from the signature used in this fulfillment.
+   * Returns a copy of the signature used in this fulfillment.
    *
    * @return A byte array containing the signature for this fulfillment.
    *
-   * @deprecated Java 8 does not have the concept from an immutable byte array, so this method
-   *     allows external callers to accidentally or intentionally mute the prefix. As such, this
+   * @deprecated Java 8 does not have the concept of an immutable byte array, so this method
+   *     allows external callers to accidentally or intentionally mutate the signature. As such, this
    *     method may be removed in a future version. Prefer {@link #getSignatureBase64Url()}
    *     instead.
    */
@@ -109,7 +109,7 @@ public interface RsaSha256Fulfillment extends Fulfillment<RsaSha256Condition> {
     @Override
     public boolean verify(final Condition condition, final byte[] message) {
       Objects.requireNonNull(condition,
-          "Can't verify a RsaSha256Fulfillment against an null condition.");
+          "Can't verify a RsaSha256Fulfillment against a null condition.");
       Objects.requireNonNull(message, "Message must not be null!");
 
       if (!getDerivedCondition().equals(condition)) {

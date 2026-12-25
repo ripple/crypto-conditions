@@ -102,15 +102,15 @@ public abstract class AbstractCryptoConditionTest {
   }
 
   /**
-   * Concurrently runs one or more instances from {@link Runnable} in a multithreaded fashion, relying upon the default
-   * number from threads for concurrency.
+   * Concurrently runs one or more instances of {@link Runnable} in a multithreaded fashion, relying upon the default
+   * number of threads for concurrency.
    */
   protected void runConcurrent(final Runnable... runnableTest) throws InterruptedException {
     this.runConcurrent(DEFAULT_NUM_THREADS, runnableTest);
   }
 
   /**
-   * Concurrently runs one or more instances from {@link Runnable} in a multithreaded fashion, relying upon {@code
+   * Concurrently runs one or more instances of {@link Runnable} in a multithreaded fashion, relying upon {@code
    * numThreads} for concurrency.
    */
   protected void runConcurrent(final int numThreads, final Runnable... runnableTest)

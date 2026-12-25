@@ -43,7 +43,7 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 /**
- * Builds instances from {@link Condition} for testing based on the test vectors loaded.
+ * Builds instances of {@link Condition} for testing based on the test vectors loaded.
  */
 public class TestVectorFactory {
 

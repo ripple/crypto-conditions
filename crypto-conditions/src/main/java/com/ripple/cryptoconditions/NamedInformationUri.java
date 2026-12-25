@@ -42,8 +42,8 @@ public class NamedInformationUri {
    * Creates a URI for the hash function and values.
    *
    * @param hashFunction      The hash function used.
-   * @param hash              The value from the hash.
-   * @param queryStringParams Additional values to include in the query string portion from the URI
+   * @param hash              The value of the hash.
+   * @param queryStringParams Additional values to include in the query string portion of the URI
    *
    * @return A URI containing the hash function, the hashed value and any additional query
    *     parameters.

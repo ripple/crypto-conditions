@@ -81,19 +81,19 @@ public interface Ed25519Sha256Fulfillment extends Fulfillment<Ed25519Sha256Condi
   EdDSAPublicKey getPublicKey();
 
   /**
-   * Returns a copy from the signature linked to this fulfillment.
+   * Returns a copy of the signature linked to this fulfillment.
    *
    * @return A byte array containing the signature for this fulfillment.
    *
-   * @deprecated Java 8 does not have the concept from an immutable byte array, so this method allows external callers
-   *     to accidentally or intentionally mute the prefix. As such, this method may be removed in a future version.
+   * @deprecated Java 8 does not have the concept of an immutable byte array, so this method allows external callers
+   *     to accidentally or intentionally mutate the signature. As such, this method may be removed in a future version.
    *     Prefer {@link #getSignatureBase64Url()} instead.
    */
   @Deprecated
   byte[] getSignature();
 
   /**
-   * Returns a copy from the signature linked to this fulfillment.
+   * Returns a copy of the signature linked to this fulfillment.
    *
    * @return A {@link String} containing the Base64Url-encoded signature for this fulfillment.
    */
@@ -110,7 +110,7 @@ public interface Ed25519Sha256Fulfillment extends Fulfillment<Ed25519Sha256Condi
 
     @Override
     public boolean verify(final Condition condition, final byte[] message) {
-      Objects.requireNonNull(condition, "Can't verify a Ed25519Sha256Fulfillment against an null condition.");
+      Objects.requireNonNull(condition, "Can't verify an Ed25519Sha256Fulfillment against a null condition.");
       Objects.requireNonNull(message, "Message must not be null!");
 
       if (!getDerivedCondition().equals(condition)) {

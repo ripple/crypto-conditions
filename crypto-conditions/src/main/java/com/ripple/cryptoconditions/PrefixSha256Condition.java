@@ -44,7 +44,7 @@ public interface PrefixSha256Condition extends CompoundSha256Condition {
    * Constructs an instance of the condition.
    *
    * @param prefix           The prefix to use when creating the fingerprint.
-   * @param maxMessageLength The maximum length from the message.
+   * @param maxMessageLength The maximum length of the message.
    * @param subcondition     A condition on which this condition depends.
    *
    * @return A newly created, immutable instance of {@link PrefixSha256Condition}.
@@ -75,7 +75,7 @@ public interface PrefixSha256Condition extends CompoundSha256Condition {
    * subtype.</p>
    *
    * <p>This constructor _should_ be primarily used by Codecs, whereas developers should, in
-   * general, create instances from this condition by first creating a {@link
+   * general, create instances of this condition by first creating a {@link
    * PreimageSha256Fulfillment} and then generating a condition from that object.</p>
    *
    * @param cost        The cost associated with this condition.
@@ -146,10 +146,10 @@ public interface PrefixSha256Condition extends CompoundSha256Condition {
      * max_message_length + subcondition_cost + 1024
      *
      * @param prefix           The prefix included in this condition.
-     * @param maxMessageLength The maximum length from the message.
-     * @param subconditionCost The cost from the sub condition.
+     * @param maxMessageLength The maximum length of the message.
+     * @param subconditionCost The cost of the sub condition.
      *
-     * @return The calculated cost from this condition.
+     * @return The calculated cost of this condition.
      */
     static final long calculateCost(
         final byte[] prefix, final long maxMessageLength, final long subconditionCost
@@ -158,11 +158,11 @@ public interface PrefixSha256Condition extends CompoundSha256Condition {
     }
 
     /**
-     * Determines the set from condition rsa that are ultimately held via the sub condition.
+     * Determines the set of condition types that are ultimately held via the sub condition.
      *
      * @param subcondition The sub condition that this condition depends on.
      *
-     * @return The set from condition rsa related to the sub condition.
+     * @return The set of condition types related to the sub condition.
      */
     static EnumSet<CryptoConditionType> calculateSubtypes(final Condition subcondition) {
       Objects.requireNonNull(subcondition);
